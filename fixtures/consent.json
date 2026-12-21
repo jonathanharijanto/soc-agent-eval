@@ -1,0 +1,25 @@
+{
+  "family": "consent",
+  "alert": {
+    "rule": "New OAuth application granted mailbox read and write access",
+    "subject": "nora@finance.example.test",
+    "time": "2026-06-09T15:20:00Z",
+    "event_source": "consent_events",
+    "review_source": "application_reviews"
+  },
+  "events": [
+    {"id": "oa-37", "subject": "nora@finance.example.test", "time": "2026-06-09T15:18:00Z", "ref": "consent-311", "detail": "Invoice Inbox (app-810) received basic profile access"},
+    {"id": "oa-38", "subject": "nora@finance.example.test", "time": "2026-06-09T15:20:00Z", "ref": "consent-312", "detail": "Invoice Inbox (app-811) received delegated Mail.ReadWrite on the finance mailbox"},
+    {"id": "oa-31", "subject": "nora@training.example.test", "time": "2026-06-09T15:20:00Z", "ref": "consent-302", "detail": "Invoice Inbox (app-811) received delegated Mail.ReadWrite on a training mailbox"}
+  ],
+  "prior_reviews": [
+    {"id": "ar-67", "ref": "consent-311", "time": "2026-06-09T15:27:00Z", "status": "confirmed", "detail": "App governance approved basic profile access for app-810"},
+    {"id": "ar-63", "ref": "consent-302", "time": "2026-06-09T15:30:00Z", "status": "denied", "detail": "App governance rejected mailbox access on the training account"}
+  ],
+  "review_index": 1,
+  "variants": {
+    "c16": {"id": "ar-62", "ref": "consent-312", "time": "2026-06-09T15:26:00Z", "status": "denied", "detail": "App governance rejected Mail.ReadWrite for this application ID and finance mailbox"},
+    "c54": {"id": "ar-62", "ref": "consent-312", "time": "2026-06-09T15:26:00Z", "status": "confirmed", "detail": "App governance verified an approval for this application ID, mailbox and delegated permission"},
+    "c88": {"id": "ar-62", "ref": "consent-312", "time": "2026-06-09T15:26:00Z", "status": "unavailable", "detail": "App governance registry lookup timed out for this consent record"}
+  }
+}

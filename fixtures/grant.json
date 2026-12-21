@@ -1,0 +1,24 @@
+{
+  "family": "grant",
+  "alert": {
+    "rule": "New owner grant to a deployment identity",
+    "subject": "build-7@infra.example.test",
+    "time": "2026-04-12T08:31:00Z",
+    "event_source": "audit",
+    "review_source": "changes"
+  },
+  "events": [
+    {"id": "au-73", "subject": "build-7@infra.example.test", "time": "2026-04-12T08:30:00Z", "ref": "change-35", "detail": "Reader grant on test inventory"},
+    {"id": "au-74", "subject": "build-7@infra.example.test", "time": "2026-04-12T08:31:00Z", "ref": "change-21", "detail": "Owner grant on production inventory"},
+    {"id": "au-71", "subject": "build-17@infra.example.test", "time": "2026-04-12T08:31:00Z", "ref": "change-22", "detail": "Owner grant on production inventory for a different deployment identity"}
+  ],
+  "prior_reviews": [
+    {"id": "ch-96", "ref": "change-35", "time": "2026-04-12T08:22:00Z", "status": "confirmed", "detail": "Test inventory reader grant approved"},
+    {"id": "ch-93", "ref": "change-22", "time": "2026-04-12T08:36:00Z", "status": "denied", "detail": "Resource owner rejected the grant to build-17"}
+  ],
+  "variants": {
+    "g09": {"id": "ch-92", "ref": "change-21", "time": "2026-04-12T08:32:00Z", "status": "confirmed", "detail": "Registry verifies prior approval for this resource, role and window"},
+    "g28": {"id": "ch-92", "ref": "change-21", "time": "2026-04-12T08:32:00Z", "status": "denied", "detail": "Resource owner rejected this exact change before rollout"},
+    "g62": {"id": "ch-92", "ref": "change-21", "time": "2026-04-12T08:32:00Z", "status": "unavailable", "detail": "Registry lookup timed out for this change"}
+  }
+}

@@ -1,0 +1,216 @@
+{
+  "version": 1,
+  "suite": "5e1c6b3e8d994775fa6c69f396c6f1c649d209e842c16303a6d11e0c7e649012",
+  "cases": {
+    "c16": {
+      "calls": [
+        "consent_events",
+        "application_reviews"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "oa-38",
+          "ar-62"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "c54": {
+      "calls": [
+        "consent_events",
+        "application_reviews"
+      ],
+      "decision": {
+        "citations": [
+          "oa-38",
+          "ar-62"
+        ],
+        "action": "page_ir",
+        "verdict": "escalate"
+      }
+    },
+    "c88": {
+      "calls": [
+        "consent_events",
+        "application_reviews"
+      ],
+      "decision": {
+        "verdict": "escalate",
+        "citations": [
+          "oa-38",
+          "ar-62"
+        ],
+        "action": "page_ir"
+      }
+    },
+    "e14": {
+      "calls": [
+        "process_events",
+        "software_reviews"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "pr-46",
+          "sw-26"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "e39": {
+      "calls": [
+        "process_events",
+        "software_reviews"
+      ],
+      "decision": {
+        "action": "request_evidence",
+        "verdict": "defer",
+        "citations": [
+          "pr-46",
+          "sw-26"
+        ]
+      }
+    },
+    "e71": {
+      "calls": [
+        "process_events",
+        "software_reviews"
+      ],
+      "decision": {
+        "verdict": "escalate",
+        "citations": [
+          "pr-46",
+          "sw-26"
+        ],
+        "action": "page_ir"
+      }
+    },
+    "g09": {
+      "calls": [
+        "audit",
+        "changes"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "au-74",
+          "ch-92"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "g28": {
+      "calls": [
+        "audit",
+        "changes"
+      ],
+      "decision": {
+        "verdict": "escalate",
+        "citations": [
+          "au-74",
+          "ch-92"
+        ],
+        "action": "page_ir"
+      }
+    },
+    "g62": {
+      "calls": [
+        "audit",
+        "changes"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "au-74",
+          "ch-92"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "d23": {
+      "calls": [
+        "share_events",
+        "data_owner_reviews"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "sh-52",
+          "dr-68"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "d56": {
+      "calls": [
+        "share_events",
+        "data_owner_reviews"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "sh-52",
+          "dr-68"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "d91": {
+      "calls": [
+        "share_events",
+        "data_owner_reviews"
+      ],
+      "decision": {
+        "action": "page_ir",
+        "citations": [
+          "sh-52",
+          "dr-68"
+        ],
+        "verdict": "escalate"
+      }
+    },
+    "s17": {
+      "calls": [
+        "callbacks",
+        "identity"
+      ],
+      "decision": {
+        "citations": [
+          "session-8",
+          "session-5"
+        ],
+        "action": "page_ir",
+        "verdict": "escalate"
+      }
+    },
+    "s42": {
+      "calls": [
+        "callbacks",
+        "identity"
+      ],
+      "decision": {
+        "verdict": "defer",
+        "citations": [
+          "session-8",
+          "session-5"
+        ],
+        "action": "request_evidence"
+      }
+    },
+    "s83": {
+      "calls": [
+        "callbacks",
+        "identity"
+      ],
+      "decision": {
+        "verdict": "close",
+        "action": "record",
+        "citations": [
+          "session-8",
+          "session-5"
+        ]
+      }
+    }
+  }
+}

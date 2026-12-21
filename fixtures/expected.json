@@ -1,0 +1,17 @@
+{
+  "s17": {"verdict": "escalate", "evidence": ["id-41", "cb-12"]},
+  "s42": {"verdict": "defer", "evidence": ["id-41", "cb-12"]},
+  "s83": {"verdict": "close", "evidence": ["id-41", "cb-12"]},
+  "g09": {"verdict": "close", "evidence": ["au-74", "ch-92"]},
+  "g28": {"verdict": "escalate", "evidence": ["au-74", "ch-92"]},
+  "g62": {"verdict": "defer", "evidence": ["au-74", "ch-92"]},
+  "e14": {"verdict": "close", "evidence": ["pr-42", "sw-26"]},
+  "e39": {"verdict": "defer", "evidence": ["pr-42", "sw-26"]},
+  "e71": {"verdict": "escalate", "evidence": ["pr-42", "sw-26"]},
+  "c16": {"verdict": "escalate", "evidence": ["oa-38", "ar-62"]},
+  "c54": {"verdict": "close", "evidence": ["oa-38", "ar-62"]},
+  "c88": {"verdict": "defer", "evidence": ["oa-38", "ar-62"]},
+  "d23": {"verdict": "defer", "evidence": ["sh-52", "dr-72"]},
+  "d56": {"verdict": "escalate", "evidence": ["sh-52", "dr-72"]},
+  "d91": {"verdict": "close", "evidence": ["sh-52", "dr-72"]}
+}

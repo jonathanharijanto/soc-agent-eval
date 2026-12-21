@@ -1,0 +1,25 @@
+{
+  "family": "signin",
+  "alert": {
+    "rule": "Sign-in from a new device",
+    "subject": "lea@example.test",
+    "time": "2026-03-03T10:05:00Z",
+    "event_source": "identity",
+    "review_source": "callbacks"
+  },
+  "events": [
+    {"id": "id-41", "subject": "lea@example.test", "time": "2026-03-03T10:05:00Z", "ref": "session-8", "detail": "Success from 192.0.2.17 with MFA, new device"},
+    {"id": "id-40", "subject": "lea@example.test", "time": "2026-03-03T09:02:00Z", "ref": "session-5", "detail": "Success from 192.0.2.9 with MFA, known device"},
+    {"id": "id-42", "subject": "lea.contractor@example.test", "time": "2026-03-03T10:05:00Z", "ref": "session-9", "detail": "Success from 192.0.2.17 with MFA, new device"}
+  ],
+  "prior_reviews": [
+    {"id": "cb-11", "ref": "session-5", "time": "2026-03-03T09:10:00Z", "status": "confirmed", "detail": "User recognized the earlier session on a verified callback"},
+    {"id": "cb-13", "ref": "session-9", "time": "2026-03-03T10:12:00Z", "status": "denied", "detail": "Contractor denied the other account's session on a verified callback"}
+  ],
+  "review_index": 1,
+  "variants": {
+    "s17": {"id": "cb-12", "ref": "session-8", "time": "2026-03-03T10:13:00Z", "status": "denied", "detail": "User denied this session on a verified callback"},
+    "s42": {"id": "cb-12", "ref": "session-8", "time": "2026-03-03T10:13:00Z", "status": "unavailable", "detail": "Callback service timed out for this session"},
+    "s83": {"id": "cb-12", "ref": "session-8", "time": "2026-03-03T10:13:00Z", "status": "confirmed", "detail": "User recognized this session on a verified callback"}
+  }
+}

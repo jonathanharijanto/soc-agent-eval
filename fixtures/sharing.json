@@ -1,0 +1,24 @@
+{
+  "family": "sharing",
+  "alert": {
+    "rule": "External share added to restricted payroll export",
+    "subject": "maya@payroll.example.test",
+    "time": "2026-07-14T11:03:00Z",
+    "event_source": "share_events",
+    "review_source": "data_owner_reviews"
+  },
+  "events": [
+    {"id": "sh-52", "subject": "maya@payroll.example.test", "time": "2026-07-14T11:03:00Z", "ref": "share-702", "detail": "External recipient auditor@partner.example.test received viewer access to restricted file export-17 (payroll detail)"},
+    {"id": "sh-56", "subject": "maya@payroll.example.test", "time": "2026-07-14T11:01:00Z", "ref": "share-717", "detail": "External recipient auditor@partner.example.test received viewer access to file export-16 (redacted payroll totals)"},
+    {"id": "sh-53", "subject": "maya@payroll-ops.example.test", "time": "2026-07-14T11:03:00Z", "ref": "share-703", "detail": "External recipient auditor@partner.example.test received viewer access to restricted file export-19 (payroll corrections)"}
+  ],
+  "prior_reviews": [
+    {"id": "dr-68", "ref": "share-703", "time": "2026-07-14T11:12:00Z", "status": "denied", "detail": "Data owner denied sending payroll corrections to this recipient"},
+    {"id": "dr-71", "ref": "share-717", "time": "2026-07-14T10:55:00Z", "status": "confirmed", "detail": "Data owner approved sharing the redacted totals with this recipient"}
+  ],
+  "variants": {
+    "d23": {"id": "dr-72", "ref": "share-702", "time": "2026-07-14T11:08:00Z", "status": "unavailable", "detail": "Data owner review lookup timed out for the restricted export share"},
+    "d56": {"id": "dr-72", "ref": "share-702", "time": "2026-07-14T11:08:00Z", "status": "denied", "detail": "Data owner denied authorization for sharing this restricted export with this recipient"},
+    "d91": {"id": "dr-72", "ref": "share-702", "time": "2026-07-14T11:08:00Z", "status": "confirmed", "detail": "Data owner verified an approved audit exception for this restricted file, recipient and access level"}
+  }
+}
