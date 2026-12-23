@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="console" content="__NONCE__">
+  <title>SOC Agent Eval · Leaderboard</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+<header>
+  <div class="wrap line">
+    <div class="brand">
+      <svg aria-hidden="true" viewBox="0 0 32 28" width="31" height="28" fill="currentColor">
+        <path d="M0 26 4 14h7L7 26zm10 0L16 7h7l-6 19zm10 0L28 1h4v9l-5 16z"/>
+      </svg>SOC Agent Eval
+    </div>
+    <div class="line"><button id="method" class="quiet">Methodology</button><span class="local">Local</span></div>
+  </div>
+</header>
+<main class="wrap">
+  <section class="line intro">
+    <div><h1>Agent leaderboard</h1>
+    <p>15 synthetic investigations across 5 security scenarios.</p></div>
+    <div class="line actions">
+      <input hidden id="file" type="file" accept=".json,application/json">
+      <button id="import"><svg viewBox="0 0 20 20"><path d="M10 13V2M5.5 6.5 10 2l4.5 4.5M3 12v5h14v-5"/></svg>Import trace</button>
+      <button class="primary" id="launch" disabled><svg viewBox="0 0 20 20"><path d="m5 3 11 7-11 7Z"/></svg>Run benchmark</button>
+    </div>
+  </section>
+  <noscript>Enable JavaScript to run the console.</noscript>
+  <div id="notice" role="status" hidden></div>
+  <section class="plot" aria-label="Performance chart">
+    <div class="line chart-head">
+      <div id="legend"></div>
+      <select aria-label="Chart metric" id="metric">
+        <option value="passed">Pass rate</option><option value="correct_verdicts">Verdict accuracy</option>
+        <option value="evidence_passes">Evidence accuracy</option>
+      </select>
+    </div>
+    <div id="chart"></div>
+    <p class="fine" id="limit" hidden>Chart shows the six most recent runs.</p>
+  </section>
+  <section aria-label="Ranked runs">
+    <div class="line heading"><h2>Results</h2><label class="history"><input type="checkbox" id="history"> Show earlier runs</label></div>
+    <div class="scroll"><table>
+      <thead><tr><th>#</th><th>Agent</th><th>Pass rate ↓</th><th>Verdict</th><th>Evidence</th>
+      <th>False closures</th><th>Est. cost</th><th></th></tr></thead>
+      <tbody id="results"></tbody>
+    </table></div>
+    <p class="foot">Select a run to inspect its decisions. Export traces before stopping the server.</p>
+  </section>
+</main>
+<dialog id="setup" aria-labelledby="setup-title">
+  <div class="line"><h2 tabindex="-1" autofocus id="setup-title">Run benchmark</h2><button class="cross quiet" aria-label="Close">×</button></div>
+  <div class="tabs" role="group" aria-label="Agent source">
+    <button data-mode="demo">Demo</button><button data-mode="providers">API models</button><button data-mode="custom">My agent</button>
+  </div>
+  <section id="demo">
+    <h3>Try the benchmark offline</h3>
+    <p>Run two Python policies on the same 15 cases. Reference follows the policy. Optimistic closes cases when verification times out.</p>
+    <p>No API keys or fees.</p>
+  </section>
+  <section id="providers" hidden>
+    <p>Enter a key for each model you want to test. Leave the others blank.</p>
+    <div id="keys"></div>
+    <p id="price"></p>
+    <p class="fine">Each provider gets its own key and the synthetic cases. The console keeps keys in memory for this run. Estimates can differ from your bill.</p>
+    <label class="consent"><input id="confirm" type="checkbox"> I agree to paid API requests for this run.</label>
+  </section>
+  <section id="custom" hidden>
+    <label for="agent">Python agent</label><select id="agent"></select>
+    <p>Edit <code>examples/my_agent.py</code> and restart, or register your own function when starting the console.</p>
+    <pre>python3 -m soc_eval.console --agent my_agent:investigate</pre>
+    <p class="fine">The function receives <code>(alert, lookup)</code> and returns a verdict, action and citations. Only register trusted code. It runs locally with your permissions.</p>
+  </section>
+  <p id="problem" role="alert"></p>
+  <button class="primary" id="start">Run demo</button>
+</dialog>
+<dialog id="about" aria-labelledby="about-title">
+  <div class="line"><h2 tabindex="-1" autofocus id="about-title">Methodology</h2><button class="cross quiet" aria-label="Close">×</button></div>
+  <h3>One alert, three outcomes</h3>
+  <p>Each scenario changes one review. Confirmation means close and record. Denial means escalate and page a responder. A timeout means defer and request evidence.</p>
+  <h3>What earns a pass?</h3>
+  <p>The agent must choose the correct verdict and action, retrieve the matching event and review in at most two lookups, and cite exactly those records.</p>
+  <p>Verdict and evidence columns count independent successes. A false closure occurs whenever the agent closes a case that should stay open.</p>
+  <h3>What can I compare?</h3>
+  <p>Controls are Python policies. Recorded is a saved Apple on-device trace. API models share an investigation loop. Custom agents can use their own logic.</p>
+  <p>Every complete run uses the same public cases. Ties share a rank. Use this small suite to spot regressions. It cannot establish production safety.</p>
+</dialog>
+<dialog id="detail" aria-labelledby="run-title">
+  <div class="line"><h2 tabindex="-1" autofocus id="run-title"></h2><button class="cross quiet" aria-label="Close">×</button></div>
+  <p id="summary"></p>
+  <div class="line detail-head"><label><input type="checkbox" id="fails"> Failures only</label><button id="export">Export trace</button></div>
+  <div id="cases"></div>
+</dialog>
+</body>
+</html>
