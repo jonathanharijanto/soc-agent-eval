@@ -45,6 +45,14 @@ The [protocol tests](../tests/test_agent.py) use scripted replies. They verify m
 
 ## HTTP transport
 
+For a local Chat Completions server, replace the example model name and port with the values for your server.
+
+```sh
+python3 -m soc_eval run model --model YOUR_MODEL \
+    --endpoint http://127.0.0.1:11434/v1/chat/completions > candidate.trace.json
+python3 -m soc_eval score candidate.trace.json --json
+```
+
 The CLI requires an explicit model name and endpoint. The [transport](../soc_eval/transport.py) accepts plain HTTP on loopback or the exact HTTPS endpoint below. It ignores proxy settings, refuses redirects and never sends an API key to a local server. It expects one assistant text message in a non-streaming Chat Completions response. The server must support system messages and the JSON protocol above.
 
 To opt into a paid OpenAI run, supply `OPENAI_API_KEY` through your process environment and substitute a compatible model identifier. This sends the prompt and synthetic observations to the provider. No key is needed for scoring or the offline controls.
@@ -57,5 +65,7 @@ python3 -m soc_eval run model --model YOUR_MODEL \
 Keep the model name, evaluator revision and configuration alongside each trace. A trace stores source names and decisions. Replay reconstructs observations from the fingerprinted suite. It cannot reproduce model sampling or prove that a third-party trace is authentic.
 
 ## Bring an existing agent
+
+[Run the before-and-after example](bring-your-own-agent.md) to see how an adapter connects two synthetic tools to an independent agent.
 
 For an agent that already has an investigation loop, pass a callable with the signature `agent(alert, lookup)` directly to `run` instead of wrapping it in `Investigator`. Fetch evidence through `lookup(source)` and return a dictionary with `verdict`, `action` and `citations`. [runner.py](../soc_eval/runner.py) shows both controls. The runner copies inputs and records calls. Adapters are responsible for isolating state between cases and for never dispatching actions.

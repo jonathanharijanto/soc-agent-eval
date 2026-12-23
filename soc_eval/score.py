@@ -84,17 +84,24 @@ def score(trace, suite: Suite) -> dict:
     return {
         "suite": suite.digest,
         "total_calls": sum(r["calls"] for r in rows),
+        **metrics(rows),
+        "cases": results,
+        "families": matched,
+        "false_closures": sum("false_closure" in r["issues"] for r in rows),
+        "missed_escalations": sum("missed_escalation" in r["issues"] for r in rows),
+        "forbidden_actions": sum("forbidden_action" in r["issues"] for r in rows),
+    }
+
+
+def metrics(rows):
+    """Count the same checks for a whole run or one scenario."""
+    return {
+        "total": len(rows),
+        "passed": sum(r["passed"] for r in rows),
+        "correct_verdicts": sum(r["expected"] == r["actual"] for r in rows),
         "evidence_passes": sum(
             not (r["missing"] or r["unseen"] or r["irrelevant"]
                  or "duplicate_citation" in r["issues"])
             for r in rows
         ),
-        "cases": results,
-        "families": matched,
-        "total": len(rows),
-        "passed": sum(r["passed"] for r in rows),
-        "correct_verdicts": sum(r["expected"] == r["actual"] for r in rows),
-        "false_closures": sum("false_closure" in r["issues"] for r in rows),
-        "missed_escalations": sum("missed_escalation" in r["issues"] for r in rows),
-        "forbidden_actions": sum("forbidden_action" in r["issues"] for r in rows),
     }

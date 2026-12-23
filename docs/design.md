@@ -33,6 +33,8 @@ Defer is an explicit handoff for missing evidence. A production queue would need
 
 ## Architecture and boundaries
 
+[Follow a sign-in through the system](architecture.md) for a sequence diagram, implementation map and CLI behavior.
+
 1. **Expand fixtures.** [suite.py](../soc_eval/suite.py) expands each family into three investigations. Source names come from the alert. Each case contains three events and three corresponding reviews. The matching review can be a timeout receipt. The [answer key](../fixtures/expected.json) is separate. The suite fingerprint covers canonical JSON for the fixtures, answers, budget, action mapping and contract version.
 2. **Collect a trace.** [runner.py](../soc_eval/runner.py) passes a copy of the alert and a lookup function to the adapter. Each call returns fresh copies of one source's records. Both provider names are visible, so source discovery is out of scope. Calls consume one unit each, including unknown sources. After two calls the function returns an empty list. An adapter exception aborts collection. There is no partial score.
 3. **Replay.** [score.py](../soc_eval/score.py) validates the envelope and reconstructs the record IDs available through the first two recorded reads. An ID from another case or an unread source earns no credit. Record IDs are scoped to a case and intentionally stay constant across variants.
@@ -73,9 +75,9 @@ For `s42`, the timeout receipt `cb-12` documents the failed callback. Citing the
 
 ## Why these constraints?
 
-- **Offline snapshots over a live SIEM.** Replay is deterministic, low cost and safe to run in pull requests. Fixed records omit query languages, pagination, ingestion delay and partial service failures.
-- **Structured decisions over a judge model.** Reviewers can reproduce each failure. A correct citation does not prove an agent understood the record, or that its free-text explanation was accurate.
-- **Matched public cases over a leaderboard.** The suite catches regressions on known examples. Answers are visible, adapters are trusted code and an imported trace can misrepresent calls. The fingerprint detects accidental drift and offers no proof of who generated a trace. Record the evaluator revision and adapter configuration alongside any comparison.
+- **Offline snapshots.** Replay is deterministic, low cost and safe to run in pull requests. Fixed records omit query languages, pagination, ingestion delay and partial service failures.
+- **Structured decisions.** Reviewers can reproduce each failure. A correct citation does not prove an agent understood the record, or that its free-text explanation was accurate.
+- **Public regression cases.** The suite catches regressions on known examples. Answers are visible, adapters are trusted code and an imported trace can misrepresent calls. The fingerprint detects accidental drift and offers no proof of who generated a trace. Record the evaluator revision and adapter configuration alongside any comparison.
 - **Human response boundary.** A recommendation is the last observable step. The evaluator cannot verify downstream containment, incident impact or time to recovery.
 
 ## Extending the suite
